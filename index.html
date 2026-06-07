@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatPlus</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+
+  <!-- AUTH SCREEN -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <i class="fa-solid fa-comment-dots"></i>
+        <h1>ChatPlus</h1>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="login-form" class="auth-form active">
+        <h2>Giriş Yap</h2>
+        <div class="input-group">
+          <i class="fa-solid fa-user"></i>
+          <input type="text" id="login-username" placeholder="Kullanıcı adı" autocomplete="username" required />
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" id="login-password" placeholder="Şifre" autocomplete="current-password" required />
+        </div>
+        <div id="login-error" class="auth-error"></div>
+        <button type="submit" class="btn-primary">
+          <span class="btn-text">Giriş Yap</span>
+          <span class="btn-spinner hidden"><i class="fa-solid fa-spinner fa-spin"></i></span>
+        </button>
+        <p class="auth-switch">Hesabın yok mu? <a href="#" id="go-register">Kayıt Ol</a></p>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="register-form" class="auth-form">
+        <h2>Kayıt Ol</h2>
+        <div class="input-group">
+          <i class="fa-solid fa-user"></i>
+          <input type="text" id="reg-username" placeholder="Kullanıcı adı" autocomplete="username" required />
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" id="reg-password" placeholder="Şifre (en az 6 karakter)" autocomplete="new-password" required />
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" id="reg-password2" placeholder="Şifreyi tekrar gir" autocomplete="new-password" required />
+        </div>
+        <div id="register-error" class="auth-error"></div>
+        <div id="register-success" class="auth-success hidden"></div>
+        <button type="submit" class="btn-primary">
+          <span class="btn-text">Kayıt Ol</span>
+          <span class="btn-spinner hidden"><i class="fa-solid fa-spinner fa-spin"></i></span>
+        </button>
+        <p class="auth-switch">Hesabın var mı? <a href="#" id="go-login">Giriş Yap</a></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- CHAT SCREEN -->
+  <div id="chat-screen" class="chat-screen hidden">
+
+    <!-- SIDEBAR OVERLAY (mobile) -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- LEFT PANEL: User List -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="current-user-info" id="sidebar-profile-btn">
+          <img id="sidebar-avatar" src="https://ui-avatars.com/api/?name=U&background=6366f1&color=fff" alt="avatar" class="avatar avatar-sm" />
+          <div class="user-meta">
+            <span id="sidebar-username" class="username"></span>
+            <span id="sidebar-status-text" class="status-bio"></span>
+          </div>
+        </div>
+        <div class="sidebar-actions">
+          <button id="theme-toggle" class="icon-btn" title="Tema değiştir">
+            <i class="fa-solid fa-moon" id="theme-icon"></i>
+          </button>
+          <button id="logout-btn" class="icon-btn" title="Çıkış Yap">
+            <i class="fa-solid fa-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="user-search" placeholder="Kullanıcı ara..." />
+      </div>
+
+      <div class="user-list" id="user-list">
+        <div class="empty-list"><i class="fa-solid fa-users-slash"></i><p>Kullanıcı bulunamadı</p></div>
+      </div>
+    </aside>
+
+    <!-- RIGHT PANEL: Chat Area -->
+    <main class="chat-area" id="chat-area">
+
+      <!-- DEFAULT: No chat selected -->
+      <div id="no-chat" class="no-chat">
+        <i class="fa-solid fa-comment-dots"></i>
+        <h2>ChatPlus</h2>
+        <p>Sol panelden bir kullanıcı seçerek sohbet başlat</p>
+        <button id="open-sidebar-btn" class="btn-primary mobile-only">
+          <i class="fa-solid fa-users"></i> Kullanıcıları Gör
+        </button>
+      </div>
+
+      <!-- ACTIVE CHAT -->
+      <div id="active-chat" class="active-chat hidden">
+        <div class="chat-header">
+          <button id="back-btn" class="icon-btn mobile-only">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <img id="chat-peer-avatar" src="" alt="avatar" class="avatar avatar-sm" />
+          <div class="chat-peer-info">
+            <span id="chat-peer-name" class="username"></span>
+            <span id="chat-peer-status" class="peer-status"></span>
+          </div>
+          <div class="chat-header-actions">
+            <button id="hamburger-btn" class="icon-btn mobile-only" title="Kullanıcı listesi">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="messages-container" id="messages-container">
+          <div id="messages-list" class="messages-list"></div>
+          <div id="typing-indicator" class="typing-indicator hidden">
+            <div class="typing-bubble">
+              <span></span><span></span><span></span>
+            </div>
+            <p id="typing-text"></p>
+          </div>
+        </div>
+
+        <div class="message-input-area">
+          <div class="input-wrapper">
+            <textarea id="message-input" placeholder="Mesaj yaz..." rows="1" maxlength="2000"></textarea>
+          </div>
+          <button id="send-btn" class="send-btn" disabled>
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- PROFILE MODAL -->
+  <div id="profile-modal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Profil Ayarları</h3>
+        <button id="close-profile-modal" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="avatar-upload-area">
+          <img id="profile-avatar-preview" src="" alt="avatar" class="avatar avatar-xl" />
+          <label for="avatar-file-input" class="avatar-camera-btn" title="Fotoğraf değiştir">
+            <i class="fa-solid fa-camera"></i>
+          </label>
+          <input type="file" id="avatar-file-input" accept="image/*" class="hidden" />
+          <div id="avatar-upload-status" class="upload-status"></div>
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-user"></i>
+          <input type="text" id="profile-username-display" placeholder="Kullanıcı adı" readonly />
+        </div>
+        <div class="input-group">
+          <i class="fa-solid fa-pen-to-square"></i>
+          <input type="text" id="profile-bio" placeholder="Durum yazısı ekle..." maxlength="100" />
+        </div>
+        <div id="profile-save-status" class="auth-success hidden"></div>
+        <button id="save-profile-btn" class="btn-primary">
+          <span class="btn-text">Kaydet</span>
+          <span class="btn-spinner hidden"><i class="fa-solid fa-spinner fa-spin"></i></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="firebase-config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
